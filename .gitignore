@@ -1,0 +1,8 @@
+data/
+offline_deps/
+map-cache*/
+__pycache__/
+*.tif
+*.zip
+*.log
+.env*

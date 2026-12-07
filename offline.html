@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>湖南离线 3D 地图</title>
+<link rel="stylesheet" href="/vendor/cesium/Widgets/widgets.css">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#13283f;color:white;font:15px system-ui,sans-serif}
+header,form,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,footer{padding:10px 16px}header{justify-content:space-between}button,input{font:inherit;padding:6px 9px;border:1px solid #a9c4d7;border-radius:5px}button{cursor:pointer}input{width:8em}#map{min-height:0;position:relative}#loading{position:absolute;inset:0;z-index:5;display:grid;place-content:center;background:#13283f;color:white}#loading[hidden]{display:none}footer{font-size:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#credits .cesium-widget-credits{position:static!important}
+#credits a[href*="cesium.com"]{display:none!important}
+</style>
+</head>
+<body>
+<header><strong>湖南离线 3D 地图</strong><form><label>纬度 <input id="lat" type="number" min="24" max="31" step="any" value="28.2282" required></label><label>经度 <input id="lon" type="number" min="108" max="115" step="any" value="112.9388" required></label><button>定位</button><label>高度 m <input id="route-altitude" type="number" min="1" max="1000" value="50" required></label><label>半径 m <input id="route-radius" type="number" min="1" max="3000" value="100" required></label><button type="button" id="route-preview">预览航线</button></form><nav><button type="button" id="aircraft-close">无人机近景</button><button id="top">俯视</button><button id="tilt">倾斜</button></nav></header>
+<main style="position:relative;min-height:0"><div id="map" style="height:100%"></div><div id="loading" role="status">正在读取本地地图…</div></main>
+<footer><span id="status" role="status">正在启动地图</span><span id="map-progress" role="status"></span> · 影像 Copernicus Sentinel‑2 · 高程 Copernicus DEM GLO‑30 · 缺影像处显示低清底图<div id="credits"></div></footer>
+<script>window.CESIUM_BASE_URL="/vendor/cesium/";</script><script src="/vendor/cesium/Cesium.js"></script><script src="/offline.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
